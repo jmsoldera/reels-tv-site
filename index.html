@@ -25,16 +25,14 @@
       overflow: hidden;
     }
 
-    /* Topo */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      height: 54px;
+      height: 52px;
       padding: 0 16px;
       background: #130c22;
       border-bottom: 1px solid #2d1d4d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-shrink: 0;
     }
 
@@ -42,79 +40,44 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
     }
 
     .brand h1 {
       font-size: 1.2rem;
       font-weight: 800;
       color: #f5d0fe;
-      white-space: nowrap;
     }
 
-    .api-status {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: #1d1233;
       border: 1px solid #3c2666;
-      border-radius: 999px;
-      padding: 3px 10px;
+      color: #e9d5ff;
       font-size: 0.76rem;
-      font-weight: 600;
-      color: #d8b4fe;
-      white-space: nowrap;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
-    .api-dot {
+    .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #f59e0b;
+      background: #22c55e;
     }
-    .api-status.online .api-dot { background: #22c55e; }
-    .api-status.offline .api-dot { background: #ef4444; }
 
-    .btn {
-      height: 34px;
-      padding: 0 12px;
-      background: #1d1233;
-      color: #f3e8ff;
-      border: 2px solid #3c2666;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .btn:hover { background: #291947; border-color: #a855f7; }
-    .btn:focus {
-      outline: none;
-      border-color: #e879f9;
-      background: #351859;
-      box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.42);
-      color: #ffffff;
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-accent { background: #6b21a8; border-color: #d946ef; color: #ffffff; }
-    .btn-play { background: #701a75; border-color: #f0abfc; color: #fdf4ff; }
-
-    /* Workspace 3 Colunas */
     .workspace {
       display: flex;
       flex: 1;
       min-height: 0;
-      width: 100%;
       overflow: hidden;
     }
 
-    .col-categories {
-      width: 225px;
-      min-width: 185px;
+    .col-cats {
+      width: 235px;
+      min-width: 190px;
       background: #0e0919;
       border-right: 1px solid #2d1d4d;
       display: flex;
@@ -123,9 +86,9 @@
       overflow: hidden;
     }
 
-    .col-items {
-      width: 335px;
-      min-width: 270px;
+    .col-channels {
+      width: 330px;
+      min-width: 265px;
       background: #120b21;
       border-right: 1px solid #2d1d4d;
       display: flex;
@@ -137,16 +100,16 @@
     .col-title {
       height: 36px;
       padding: 0 12px;
+      background: #0c0716;
+      border-bottom: 1px solid #2d1d4d;
+      color: #e879f9;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #e879f9;
-      background: #0c0716;
-      border-bottom: 1px solid #2d1d4d;
       flex-shrink: 0;
     }
 
@@ -156,15 +119,11 @@
       padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .cat-btn {
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       padding: 10px 11px;
       background: #170e29;
       color: #e9d5ff;
@@ -172,11 +131,15 @@
       border-radius: 8px;
       font-size: 0.86rem;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       text-align: left;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .cat-btn:hover { background: #241540; color: #fff; }
+    .cat-btn:hover { background: #241540; color: #ffffff; }
     .cat-btn.active {
       background: #581c87;
       border-color: #e879f9;
@@ -213,51 +176,50 @@
       flex-shrink: 0;
     }
 
-    .media-row {
+    .ch-btn {
       width: 100%;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      height: 54px;
       padding: 6px 10px;
       background: #19102c;
       color: #faf5ff;
       border: 2px solid #2b1b4a;
       border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-align: left;
       cursor: pointer;
       flex-shrink: 0;
       overflow: hidden;
     }
-    .media-row:hover { background: #251740; border-color: #7e22ce; }
-    .media-row.active {
+    .ch-btn:hover { background: #251740; border-color: #7e22ce; }
+    .ch-btn.active {
       background: #4c1d95;
       border-color: #e879f9;
     }
-    .media-row:focus {
+    .ch-btn:focus {
       outline: none;
       background: #4a1575;
       border-color: #f0abfc;
       box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.45);
     }
 
-    .row-thumb {
-      width: 44px;
-      height: 34px;
+    .ch-thumb {
+      width: 40px;
+      height: 32px;
       border-radius: 6px;
       background: #0a0612;
-      border: 1px solid rgba(232, 121, 249, 0.2);
+      border: 1px solid rgba(232, 121, 249, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       flex-shrink: 0;
-      padding: 3px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #e879f9;
     }
-    .row-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .row-initials { font-size: 0.76rem; font-weight: 800; color: #e879f9; }
 
-    .row-info {
+    .ch-info {
       flex: 1;
       min-width: 0;
       display: flex;
@@ -266,38 +228,21 @@
       gap: 2px;
     }
 
-    .row-title-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .row-title {
+    .ch-name {
       font-size: 0.9rem;
       font-weight: 700;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: #ffffff;
     }
 
-    .row-sub {
-      font-size: 0.74rem;
+    .ch-sub {
+      font-size: 0.72rem;
       color: #c4b5fd;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .mini-tag {
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(217, 70, 239, 0.22);
-      color: #f5d0fe;
-      flex-shrink: 0;
     }
 
     .col-player {
@@ -320,24 +265,23 @@
       z-index: 100;
       background: #000000;
     }
-    .col-player.open.hud-hidden .player-header,
-    .col-player.open.hud-hidden .sources-panel {
+    .col-player.open.hud-hidden .player-bar {
       display: none;
     }
-    .col-player.open.hud-hidden .player-stage {
+    .col-player.open.hud-hidden .stage {
       flex: 1;
       width: 100%;
       height: 100%;
     }
 
-    .player-header {
+    .player-bar {
+      padding: 8px 14px;
+      background: #120b21;
+      border-bottom: 1px solid #2d1d4d;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 14px;
-      background: #120b21;
-      border-bottom: 1px solid #2d1d4d;
       flex-shrink: 0;
     }
 
@@ -346,7 +290,7 @@
       min-width: 0;
     }
 
-    .player-name {
+    .player-title {
       font-size: 1rem;
       font-weight: 800;
       color: #ffffff;
@@ -356,8 +300,8 @@
     }
 
     .player-sub {
-      font-size: 0.76rem;
-      color: #e879f9;
+      font-size: 0.74rem;
+      color: #c4b5fd;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -370,22 +314,49 @@
       flex-shrink: 0;
     }
 
-    .player-stage {
-      position: relative;
+    .btn {
+      height: 34px;
+      padding: 0 12px;
+      background: #1d1233;
+      color: #f3e8ff;
+      border: 2px solid #3c2666;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn:hover { background: #291947; border-color: #a855f7; }
+    .btn:focus {
+      outline: none;
+      border-color: #f0abfc;
+      background: #351859;
+      box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.42);
+      color: #ffffff;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-play { background: #701a75; border-color: #f0abfc; color: #fdf4ff; }
+    .btn-fs { background: #6b21a8; border-color: #d946ef; color: #ffffff; }
+
+    .stage {
       flex: 1;
-      min-height: 180px;
-      width: 100%;
+      position: relative;
       background: #000000;
+      min-height: 180px;
     }
 
-    .player-stage iframe {
+    .stage iframe {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
     }
 
-    .player-placeholder {
+    .placeholder {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
       display: flex;
@@ -399,73 +370,9 @@
       z-index: 2;
       pointer-events: none;
     }
-    .player-placeholder.hidden { display: none; }
-    .player-placeholder h2 { color: #ffffff; font-size: 1.2rem; margin-bottom: 6px; }
-
-    .sources-panel {
-      background: #0e0919;
-      border-top: 1px solid #2d1d4d;
-      padding: 8px 12px 10px;
-      flex-shrink: 0;
-      max-height: 145px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .sources-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #e879f9;
-      margin-bottom: 6px;
-      flex-shrink: 0;
-    }
-
-    .sources-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 6px;
-      overflow-y: auto;
-    }
-
-    .src-btn {
-      height: 34px;
-      padding: 0 9px;
-      background: #170e29;
-      color: #f3e8ff;
-      border: 2px solid #2e1d4f;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .src-btn.active {
-      background: #6b21a8;
-      border-color: #e879f9;
-      color: #ffffff;
-    }
-    .src-btn:focus {
-      outline: none;
-      background: #4a1575;
-      border-color: #f0abfc;
-      box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.45);
-    }
-
-    .empty-msg {
-      padding: 24px 12px;
-      text-align: center;
-      color: #c4b5fd;
-      font-size: 0.86rem;
-      line-height: 1.45;
-    }
+    .placeholder.hidden { display: none; }
+    .placeholder h2 { color: #ffffff; font-size: 1.25rem; margin-bottom: 6px; }
+    .placeholder p { font-size: 0.88rem; }
 
     .toast {
       position: fixed;
@@ -473,12 +380,12 @@
       left: 50%;
       transform: translateX(-50%);
       background: rgba(74, 21, 117, 0.95);
-      color: #ffffff;
       border: 1px solid #e879f9;
-      border-radius: 999px;
+      color: #ffffff;
       padding: 7px 18px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
       display: none;
       z-index: 200;
       pointer-events: none;
@@ -488,16 +395,15 @@
     @media (max-width: 860px) {
       html, body { overflow: auto; height: auto; }
       .app-shell { height: auto; min-height: 100vh; overflow: visible; }
-      .topbar { height: auto; flex-wrap: wrap; padding: 10px 12px; }
       .workspace { flex-direction: column; overflow: visible; }
-      .col-categories { width: 100%; min-width: 0; border-right: 0; border-bottom: 1px solid #2d1d4d; }
-      .col-categories .col-title { display: none; }
-      .col-categories .scroll-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 8px; }
+      .col-cats { width: 100%; min-width: 0; border-right: 0; border-bottom: 1px solid #2d1d4d; }
+      .col-cats .col-title { display: none; }
+      .col-cats .scroll-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
       .cat-btn { width: auto; flex: 0 0 auto; padding: 7px 12px; }
       .cat-sep { display: none; }
       .col-player { order: 2; width: 100%; }
-      .player-stage { height: 240px; flex: none; }
-      .col-items { order: 3; width: 100%; min-width: 0; border-right: 0; max-height: 55vh; }
+      .stage { height: 240px; flex: none; }
+      .col-channels { order: 3; width: 100%; min-width: 0; border-right: 0; max-height: 55vh; }
     }
   </style>
 </head>
@@ -506,15 +412,15 @@
     <header class="topbar">
       <div class="brand">
         <h1>Reels TV</h1>
-        <span class="api-status" id="api-status">
-          <span class="api-dot"></span>
-          <span id="api-status-text">Carregando...</span>
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          <span id="count-pill">156 canais</span>
         </span>
       </div>
     </header>
 
     <div class="workspace">
-      <aside class="col-categories">
+      <aside class="col-cats">
         <div class="col-title">
           <span>Categorias</span>
           <span id="cat-total">0</span>
@@ -522,44 +428,38 @@
         <div class="scroll-list" id="cat-list"></div>
       </aside>
 
-      <section class="col-items">
+      <section class="col-channels">
         <div class="col-title">
-          <span id="items-heading">Todos os Canais</span>
-          <span id="items-count">0</span>
+          <span id="ch-heading">Todos os Canais</span>
+          <span id="ch-count">0</span>
         </div>
-        <div class="scroll-list" id="item-list">
-          <div class="empty-msg">Buscando list-channels-ids.json...</div>
-        </div>
+        <div class="scroll-list" id="ch-list"></div>
       </section>
 
       <main class="col-player" id="player-overlay">
-        <div class="player-header">
+        <div class="player-bar">
           <div class="player-meta">
-            <div class="player-name" id="player-name">Selecione um canal</div>
+            <div class="player-title" id="player-title">Selecione um canal</div>
             <div class="player-sub" id="player-sub">Clique 1x para abrir • 2x ou Tela Cheia para expandir</div>
           </div>
           <div class="player-actions">
-            <button type="button" class="btn btn-play" id="btn-tap-play" disabled>▶ Play</button>
-            <button type="button" class="btn btn-accent" id="btn-fullscreen" disabled>⛶ Tela Cheia</button>
+            <button type="button" class="btn btn-play" id="btn-play" disabled>▶ Play</button>
+            <button type="button" class="btn btn-fs" id="btn-fs" disabled>⛶ Tela Cheia</button>
           </div>
         </div>
 
-        <div class="player-stage" id="player-stage">
-          <div class="player-placeholder" id="player-placeholder">
+        <div class="stage">
+          <div class="placeholder" id="placeholder">
             <h2>Reels TV</h2>
-            <p>Escolha uma categoria à esquerda e clique em qualquer canal da lista.</p>
+            <p>Escolha uma categoria à esquerda e selecione um canal na lista.</p>
           </div>
-          <div id="iframe-host" style="width:100%;height:100%;"></div>
-        </div>
-
-        <div class="sources-panel">
-          <div class="sources-head">
-            <span id="sources-title">Fontes (0)</span>
-            <span style="color:#a78bfa;font-weight:600;text-transform:none;">Voltar: sai da tela cheia</span>
-          </div>
-          <div class="sources-grid" id="sources-grid">
-            <div style="color:#a78bfa;font-size:0.8rem;">Nenhum canal selecionado.</div>
-          </div>
+          <iframe
+            id="player-frame"
+            src="about:blank"
+            frameborder="0"
+            allowfullscreen
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture">
+          </iframe>
         </div>
 
         <button type="button" id="btn-show-hud" style="display:none;"></button>
@@ -574,49 +474,257 @@
     (function () {
       'use strict';
 
-      var BASE_ORIGIN = 'https://redeflixapi.cfd';
-      var CHANNELS_JSON_URL = BASE_ORIGIN + '/list-channels-ids.json';
+      var EMBED_BASE = 'https://embedcanaisdetv.xyz/e/index.php?canal=';
+
+      var CATALOGO = [
+        {
+          categoria: 'Canais Abertos',
+          canais: [
+            ['Band SP', 'bandsp'],
+            ['Globo DF', 'globodf'],
+            ['Globo Espírito Santo', 'globoes'],
+            ['Globo Minas', 'globomg'],
+            ['Globo Porto Alegre', 'globors'],
+            ['Globo Rio', 'globorj'],
+            ['Globo São Paulo', 'globosp'],
+            ['Record DF', 'recorddf'],
+            ['Record Espírito Santo', 'recordes'],
+            ['Record Minas', 'recordmg'],
+            ['Record Rio', 'recordrj'],
+            ['Record São Paulo', 'recordsp'],
+            ['RedeTV!', 'redetv'],
+            ['SBT Rio', 'sbtrj'],
+            ['SBT São Paulo', 'sbtsp'],
+            ['TV Cultura', 'tvcultura']
+          ]
+        },
+        {
+          categoria: 'Variedades (Entretenimento)',
+          canais: [
+            ['Adult Swim', 'adultswim'],
+            ['Animal Planet', 'animalplanet'],
+            ['Comedy Central', 'comedycentral'],
+            ['Discovery Channel', 'discoverychannel'],
+            ['Discovery Home & Health', 'discoveryhh'],
+            ['Discovery Science', 'discoveryscience'],
+            ['Discovery Theater', 'discoverytheater'],
+            ['Discovery Turbo', 'discoveryturbo'],
+            ['Discovery World', 'discoveryworld'],
+            ['Food Network', 'foodnetwork'],
+            ['GNT', 'gnt'],
+            ['HGTV', 'hgtv'],
+            ['History', 'history'],
+            ['History 2', 'history2'],
+            ['Investigation Discovery', 'discoveryid'],
+            ['MTV', 'mtv'],
+            ['Multishow', 'multishow']
+          ]
+        },
+        {
+          categoria: 'Esportes',
+          canais: [
+            ['Amazon Prime', 'amazonprimevideo'],
+            ['Amazon Prime 02', 'amazonprimevideo02'],
+            ['Amazon Prime 03', 'amazonprimevideo03'],
+            ['Amazon Prime 04', 'amazonprimevideo04'],
+            ['Amazon Prime 05', 'amazonprimevideo05'],
+            ['Apple TV 01', 'appletv01'],
+            ['Apple TV 02', 'appletv02'],
+            ['Apple TV 03', 'appletv03'],
+            ['Apple TV 04', 'appletv04'],
+            ['Apple TV 05', 'appletv05'],
+            ['Apple TV 06', 'appletv06'],
+            ['Band Sports', 'bandsports'],
+            ['Canal GOAT', 'canalgoat'],
+            ['Canal Off', 'canaloff'],
+            ['CazéTV', 'cazetv'],
+            ['CazéTV 2', 'cazetv2'],
+            ['CazéTV 3', 'cazetv3'],
+            ['CazéTV 4', 'cazetv4'],
+            ['CazéTV 5', 'cazetv5'],
+            ['CazéTV 6', 'cazetv6'],
+            ['Combate', 'combate'],
+            ['DAZN', 'dazn'],
+            ['Disney + 07', 'disneyplus07'],
+            ['Disney + 08', 'disneyplus08'],
+            ['Disney + 09', 'disneyplus09'],
+            ['Disney+', 'disneyplus'],
+            ['Disney+ 02', 'disneyplus02'],
+            ['Disney+ 03', 'disneyplus03'],
+            ['Disney+ 04', 'disneyplus04'],
+            ['Disney+ 05', 'disneyplus05'],
+            ['Disney+ 06', 'disneyplus06'],
+            ['ESPN', 'espn'],
+            ['ESPN 2', 'espn2'],
+            ['ESPN 3', 'espn3'],
+            ['ESPN 4', 'espn4'],
+            ['ESPN 5', 'espn5'],
+            ['ESPN 6', 'espn6'],
+            ['GE TV', 'getv'],
+            ['Max', 'max'],
+            ['Max 02', 'max02'],
+            ['Max 03', 'max03'],
+            ['Max 04', 'max04'],
+            ['Max 05', 'max05'],
+            ['Max 06', 'max06'],
+            ['N Sports', 'nsports'],
+            ['Nosso Futebol', 'nossofutebol'],
+            ['Paramount +', 'paramountplus'],
+            ['Paramount + 02', 'paramountplus02'],
+            ['Paramount+ 03', 'paramountplus03'],
+            ['Paramount+ 04', 'paramountplus04'],
+            ['Paramount+ 05', 'paramountplus05'],
+            ['Paramount+ 06', 'paramountplus06'],
+            ['Paramount+ 07', 'paramountplus07'],
+            ['Premiere 2', 'premiere2'],
+            ['Premiere 3', 'premiere3'],
+            ['Premiere 4', 'premiere4'],
+            ['Premiere 5', 'premiere5'],
+            ['Premiere 6', 'premiere6'],
+            ['Premiere 7', 'premiere7'],
+            ['Premiere 8', 'premiere8'],
+            ['Premiere Clubes', 'premiereclubes'],
+            ['SporTV', 'sportv'],
+            ['SporTV 2', 'sportv2'],
+            ['SporTV 3', 'sportv3'],
+            ['SportyNet', 'sportynet'],
+            ['SportyNet +1', 'sportynet1'],
+            ['SportyNet +2', 'sportynet2'],
+            ['SportyNet +3', 'sportynet3'],
+            ['TNT', 'tnt'],
+            ['Xsports', 'xsports']
+          ]
+        },
+        {
+          categoria: 'Filmes e Séries',
+          canais: [
+            ['A&E', 'aee'],
+            ['AMC', 'amc'],
+            ['AMC Séries', 'amcseries'],
+            ['AXN', 'axn'],
+            ['Cinemax', 'cinemax'],
+            ['Globoplay Novelas', 'globoplaynovelas'],
+            ['HBO', 'hbo'],
+            ['HBO 2', 'hbo2'],
+            ['HBO Family', 'hbofamily'],
+            ['HBO Mundi', 'hbomundi'],
+            ['HBO Plus', 'hboplus'],
+            ['HBO Pop', 'hbopop'],
+            ['HBO Signature', 'hbosignature'],
+            ['HBO Xtreme', 'hboxtreme'],
+            ['Megapix', 'megapix'],
+            ['Paramount Network', 'paramountnetwork'],
+            ['Sony Channel', 'sonychannel'],
+            ['Space', 'space'],
+            ['Studio Universal', 'studiouniversal'],
+            ['Telecine Action', 'tcaction'],
+            ['Telecine Cult', 'tccult'],
+            ['Telecine Fun', 'tcfun'],
+            ['Telecine Pipoca', 'tcpipoca'],
+            ['Telecine Premium', 'tcpremium'],
+            ['Telecine Touch', 'tctouch'],
+            ['TNT (Filmes)', 'tnt'],
+            ['TNT Novelas', 'tntnovelas'],
+            ['TNT Series', 'tntseries'],
+            ['Universal TV', 'universaltv'],
+            ['USA', 'usa'],
+            ['Warner Channel', 'warner']
+          ]
+        },
+        {
+          categoria: 'Infantil',
+          canais: [
+            ['Cartoon Network', 'cartoonnetwork'],
+            ['Cartoonito', 'cartoonito'],
+            ['Discovery Kids', 'discoverykids'],
+            ['DreamWorks', 'dreamworks'],
+            ['Gloob', 'gloob'],
+            ['Gloobinho', 'gloobinho'],
+            ['Nick Jr.', 'nickjr'],
+            ['Nickelodeon', 'nickelodeon'],
+            ['Tooncast', 'tooncast'],
+            ['TV Ra Tim Bum', 'tvratimbum']
+          ]
+        },
+        {
+          categoria: 'Notícias',
+          canais: [
+            ['BandNews', 'bandnews'],
+            ['CNN Brasil', 'cnnbrasil'],
+            ['GloboNews', 'globonews'],
+            ['Jovem Pan News', 'jovempannews'],
+            ['Record News', 'recordnews']
+          ]
+        },
+        {
+          categoria: 'Religiosos',
+          canais: [
+            ['Canção Nova', 'cancaonova'],
+            ['Novo Tempo', 'novotempo'],
+            ['Pai Eterno', 'paieterno'],
+            ['Rede Gospel', 'redegospel'],
+            ['Rede Vida', 'redevida'],
+            ['TV Aparecida', 'tvaparecida'],
+            ['TV Evangelizar', 'tvevangelizar']
+          ]
+        }
+      ];
+
+      var allChannels = [];
+      var categories = [];
+      var cIdx, iIdx;
+
+      for (cIdx = 0; cIdx < CATALOGO.length; cIdx++) {
+        var grupo = CATALOGO[cIdx];
+        categories.push({
+          id: 'cat:' + cIdx,
+          label: grupo.categoria,
+          count: grupo.canais.length
+        });
+        for (iIdx = 0; iIdx < grupo.canais.length; iIdx++) {
+          var par = grupo.canais[iIdx];
+          allChannels.push({
+            uid: cIdx + '_' + iIdx + '_' + par[1],
+            nome: par[0],
+            slug: par[1],
+            categoria: grupo.categoria,
+            catId: 'cat:' + cIdx,
+            url: EMBED_BASE + encodeURIComponent(par[1])
+          });
+        }
+      }
 
       var state = {
-        channels: [],
-        categories: [],
-        activeCatId: 'all',
-        currentList: [],
-        activeChannel: null,
-        activeChannelIndex: -1,
-        activeSourceIndex: 0,
+        activeCat: 'all',
+        filtered: [],
+        activeUid: null,
+        activeIndex: -1,
         isFullscreen: false,
-        preFullscreenFocus: null
+        prevFocus: null
       };
 
       var toastTimer = null;
       var autoTapTimer = null;
 
-      var apiStatusEl = document.getElementById('api-status');
-      var apiStatusText = document.getElementById('api-status-text');
-
+      var countPill = document.getElementById('count-pill');
       var catTotalEl = document.getElementById('cat-total');
       var catListEl = document.getElementById('cat-list');
-      var itemsHeadingEl = document.getElementById('items-heading');
-      var itemsCountEl = document.getElementById('items-count');
-      var itemListEl = document.getElementById('item-list');
-
+      var chHeadingEl = document.getElementById('ch-heading');
+      var chCountEl = document.getElementById('ch-count');
+      var chListEl = document.getElementById('ch-list');
       var playerOverlay = document.getElementById('player-overlay');
-      var playerNameEl = document.getElementById('player-name');
+      var playerTitleEl = document.getElementById('player-title');
       var playerSubEl = document.getElementById('player-sub');
-      var btnTapPlay = document.getElementById('btn-tap-play');
-      var btnFullscreen = document.getElementById('btn-fullscreen');
+      var btnPlay = document.getElementById('btn-play');
+      var btnFs = document.getElementById('btn-fs');
       var btnShowHud = document.getElementById('btn-show-hud');
       var btnClosePlayer = document.getElementById('btn-close-player');
-      var playerPlaceholder = document.getElementById('player-placeholder');
-      var iframeHost = document.getElementById('iframe-host');
-      var sourcesTitleEl = document.getElementById('sources-title');
-      var sourcesGridEl = document.getElementById('sources-grid');
+      var placeholderEl = document.getElementById('placeholder');
+      var playerFrame = document.getElementById('player-frame');
       var toastEl = document.getElementById('toast');
 
-      function trimStr(s) {
-        return String(s || '').replace(/^\s+|\s+$/g, '');
-      }
+      countPill.textContent = allChannels.length + ' canais';
+      catTotalEl.textContent = String(categories.length);
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -624,25 +732,14 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           toastEl.className = 'toast';
-        }, 2200);
+        }, 2000);
       }
 
       function getInitials(name) {
-        var parts = trimStr(name || 'TV').split(/\s+/);
+        var clean = String(name || 'TV').replace(/^\s+|\s+$/g, '');
+        var parts = clean.split(/\s+/);
         if (parts.length === 1) return parts[0].slice(0, 3).toUpperCase();
         return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
-      }
-
-      function toAbsoluteUrl(raw) {
-        if (typeof raw !== 'string') return '';
-        var s = trimStr(raw);
-        if (!s) return '';
-        var m = s.match(/src=["']([^"']+)["']/i);
-        if (m && m[1]) s = trimStr(m[1]);
-        if (/^https?:\/\//i.test(s)) return s;
-        if (s.indexOf('//') === 0) return 'https:' + s;
-        if (s.charAt(0) === '/') return BASE_ORIGIN + s;
-        return '';
       }
 
       function safeScroll(el) {
@@ -651,411 +748,155 @@
         catch (e) { el.scrollIntoView(false); }
       }
 
-      function fetchText(url, cb) {
-        var xhr = new XMLHttpRequest();
-        xhr.open('GET', url, true);
-        xhr.timeout = 10000;
-        xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) return;
-          if (xhr.status >= 200 && xhr.status < 300) cb(null, xhr.responseText);
-          else cb('HTTP ' + xhr.status, null);
-        };
-        xhr.ontimeout = function () { cb('Timeout', null); };
-        xhr.onerror = function () { cb('Bloqueio CORS/rede', null); };
-        xhr.send();
-      }
-
-      function fetchJsonWithFallback(url, cb) {
-        var routes = [
-          { label: 'Direto', url: url },
-          { label: 'Proxy 1', url: 'https://corsproxy.io/?url=' + encodeURIComponent(url) },
-          { label: 'Proxy 2', url: 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url) }
-        ];
-        var idx = 0;
-
-        function next() {
-          if (idx >= routes.length) {
-            cb('Falha', null, null);
-            return;
-          }
-          var r = routes[idx++];
-          fetchText(r.url, function (err, txt) {
-            if (!err && txt) {
-              try {
-                cb(null, JSON.parse(txt), r.label);
-                return;
-              } catch (e) {}
-            }
-            next();
-          });
+      function isInside(el, parent) {
+        var cur = el;
+        while (cur) {
+          if (cur === parent) return true;
+          cur = cur.parentNode;
         }
-        next();
-      }
-
-      function applyTemplate(tpl, item) {
-        if (!tpl || typeof tpl !== 'string') return '';
-        var fallbackId = item.slug || item.id || item.canal_id || item.channel_id || item.code || '';
-        var replaced = tpl.replace(/\{([^}]+)\}/g, function (_, key) {
-          var v = item[key];
-          if (v === undefined || v === null || v === '') v = fallbackId;
-          return encodeURIComponent(String(v));
-        });
-        return toAbsoluteUrl(replaced) || replaced;
-      }
-
-      function extractSources(item, rootTemplate) {
-        var sources = [];
-        var seen = {};
-
-        function addSource(url, label) {
-          var clean = toAbsoluteUrl(url);
-          if (!clean || seen[clean]) return;
-          seen[clean] = true;
-          sources.push({ label: label || ('Fonte ' + (sources.length + 1)), url: clean });
-        }
-
-        var directKeys = ['embed_url', 'embed', 'player_url', 'player', 'iframe_url', 'iframe', 'url', 'link', 'src'];
-        for (var i = 0; i < directKeys.length; i++) {
-          var v = item[directKeys[i]];
-          if (typeof v === 'string' && v) addSource(v, 'Principal');
-        }
-
-        var arrayKeys = ['embeds', 'fontes', 'sources', 'players', 'links', 'urls', 'opcoes'];
-        for (var a = 0; a < arrayKeys.length; a++) {
-          var arr = item[arrayKeys[a]];
-          if (Object.prototype.toString.call(arr) === '[object Array]') {
-            for (var b = 0; b < arr.length; b++) {
-              var entry = arr[b];
-              if (typeof entry === 'string') {
-                addSource(entry, 'Fonte ' + (b + 1));
-              } else if (entry && typeof entry === 'object') {
-                var subUrl = entry.embed_url || entry.embed || entry.url || entry.player || entry.iframe || entry.link || entry.src || '';
-                var subLbl = entry.provider || entry.name || entry.nome || entry.label || entry.quality || ('Fonte ' + (b + 1));
-                addSource(subUrl, subLbl);
-              }
-            }
-          }
-        }
-
-        if (!sources.length && rootTemplate) {
-          var built = applyTemplate(rootTemplate, item);
-          if (built) addSource(built, 'Player RedeFlix');
-        }
-
-        if (!sources.length) {
-          var slug = item.slug || item.id || item.canal_id || item.channel_id;
-          if (slug !== undefined && slug !== null && String(slug) !== '') {
-            addSource(BASE_ORIGIN + '/canal/' + encodeURIComponent(String(slug)), 'Player /canal/');
-          }
-        }
-
-        return sources;
-      }
-
-      function normalizeChannelsJson(data) {
-        var rootTemplate = '';
-        if (data && typeof data === 'object' && !Array.isArray(data)) {
-          rootTemplate = data.embed_template || data.player_template || data.template || '';
-        }
-
-        var rawList = [];
-        if (Object.prototype.toString.call(data) === '[object Array]') {
-          rawList = data;
-        } else if (data && typeof data === 'object') {
-          var keys = ['items', 'canais', 'channels', 'data', 'lista', 'list', 'results'];
-          for (var i = 0; i < keys.length; i++) {
-            if (Object.prototype.toString.call(data[keys[i]]) === '[object Array]') {
-              rawList = data[keys[i]];
-              break;
-            }
-          }
-
-          if (!rawList.length) {
-            for (var k in data) {
-              if (Object.prototype.hasOwnProperty.call(data, k) && Object.prototype.toString.call(data[k]) === '[object Array]') {
-                for (var j = 0; j < data[k].length; j++) {
-                  var obj = data[k][j];
-                  if (obj && typeof obj === 'object') {
-                    var copy = {};
-                    for (var f in obj) if (Object.prototype.hasOwnProperty.call(obj, f)) copy[f] = obj[f];
-                    if (!copy.category && !copy.categoria && !copy.group && !copy.grupo) copy._cat = k;
-                    rawList.push(copy);
-                  }
-                }
-              }
-            }
-          }
-        }
-
-        var flatList = [];
-        for (var n = 0; n < rawList.length; n++) {
-          var row = rawList[n];
-          if (row && typeof row === 'object') {
-            var nested = row.canais || row.channels || row.items;
-            if (Object.prototype.toString.call(nested) === '[object Array]') {
-              var parentCat = row.categoria || row.category || row.nome || row.name || 'Geral';
-              for (var m = 0; m < nested.length; m++) {
-                var sub = nested[m];
-                if (sub && typeof sub === 'object') {
-                  var c2 = {};
-                  for (var p in sub) if (Object.prototype.hasOwnProperty.call(sub, p)) c2[p] = sub[p];
-                  if (!c2.category && !c2.categoria) c2._cat = parentCat;
-                  flatList.push(c2);
-                }
-              }
-              continue;
-            }
-            flatList.push(row);
-          }
-        }
-
-        var normalized = [];
-        for (var x = 0; x < flatList.length; x++) {
-          var it = flatList[x];
-          var sources = extractSources(it, rootTemplate);
-          if (!sources.length) continue;
-
-          var name = trimStr(it.nome || it.name || it.title || it.titulo || it.canal || ('Canal ' + (x + 1)));
-          var cat = trimStr(it.categoria || it.category || it.grupo || it.group || it.genero || it._cat || 'Geral');
-          var logo = toAbsoluteUrl(it.logo || it.logo_url || it.imagem || it.image || it.img || it.icon || it.capa || '');
-          var id = String(it.id || it.slug || it.canal_id || (name + '_' + x));
-
-          normalized.push({
-            id: id,
-            name: name,
-            category: cat || 'Geral',
-            logo: logo,
-            sources: sources
-          });
-        }
-
-        return normalized;
-      }
-
-      function buildCategories() {
-        var counts = {};
-        var names = [];
-        for (var i = 0; i < state.channels.length; i++) {
-          var c = state.channels[i].category;
-          if (!counts[c]) {
-            counts[c] = 0;
-            names.push(c);
-          }
-          counts[c]++;
-        }
-        names.sort(function (a, b) { return a.localeCompare(b); });
-
-        var cats = [{ id: 'all', label: 'Todos os Canais', count: state.channels.length, special: true }, { sep: true }];
-        for (var j = 0; j < names.length; j++) {
-          cats.push({ id: 'cat:' + names[j], label: names[j], catName: names[j], count: counts[names[j]] });
-        }
-        state.categories = cats;
+        return false;
       }
 
       function renderCategories() {
         catListEl.textContent = '';
-        var realCats = 0;
         var frag = document.createDocumentFragment();
 
-        for (var i = 0; i < state.categories.length; i++) {
-          var cat = state.categories[i];
-          if (cat.sep) {
-            var sep = document.createElement('div');
-            sep.className = 'cat-sep';
-            frag.appendChild(sep);
-            continue;
-          }
-          if (!cat.special) realCats++;
+        var allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'cat-btn' + (state.activeCat === 'all' ? ' active' : '');
+        allBtn.innerHTML =
+          '<span class="cat-name">Todos os Canais</span>' +
+          '<span class="cat-badge">' + allChannels.length + '</span>';
+        allBtn.onclick = function () {
+          state.activeCat = 'all';
+          renderCategories();
+          renderChannels(false);
+        };
+        frag.appendChild(allBtn);
 
-          (function (c) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'cat-btn' + (state.activeCatId === c.id ? ' active' : '');
+        var sep = document.createElement('div');
+        sep.className = 'cat-sep';
+        frag.appendChild(sep);
 
-            var lbl = document.createElement('span');
-            lbl.className = 'cat-name';
-            lbl.textContent = c.label;
-            btn.appendChild(lbl);
+        for (var i = 0; i < categories.length; i++) {
+          (function (cat) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'cat-btn' + (state.activeCat === cat.id ? ' active' : '');
 
-            var badge = document.createElement('span');
-            badge.className = 'cat-badge';
-            badge.textContent = String(c.count);
-            btn.appendChild(badge);
+            var nm = document.createElement('span');
+            nm.className = 'cat-name';
+            nm.textContent = cat.label;
+            b.appendChild(nm);
 
-            btn.onclick = function () {
-              state.activeCatId = c.id;
+            var bg = document.createElement('span');
+            bg.className = 'cat-badge';
+            bg.textContent = String(cat.count);
+            b.appendChild(bg);
+
+            b.onclick = function () {
+              state.activeCat = cat.id;
               renderCategories();
-              renderItems(false);
+              renderChannels(false);
             };
-            frag.appendChild(btn);
-          })(cat);
+            frag.appendChild(b);
+          })(categories[i]);
         }
 
-        catTotalEl.textContent = String(realCats);
         catListEl.appendChild(frag);
       }
 
-      function getFilteredChannels() {
-        var out = [];
-        var target = state.activeCatId.indexOf('cat:') === 0 ? state.activeCatId.slice(4) : null;
-        for (var i = 0; i < state.channels.length; i++) {
-          if (!target || state.channels[i].category === target) out.push(state.channels[i]);
+      function getCategoryLabel(catId) {
+        if (catId === 'all') return 'Todos os Canais';
+        for (var i = 0; i < categories.length; i++) {
+          if (categories[i].id === catId) return categories[i].label;
         }
-        out.sort(function (a, b) { return a.name.localeCompare(b.name); });
-        return out;
+        return 'Canais';
       }
 
-      function renderItems(focusFirst) {
-        state.currentList = getFilteredChannels();
-        itemsHeadingEl.textContent = state.activeCatId === 'all' ? 'Todos os Canais' : state.activeCatId.slice(4);
-        itemsCountEl.textContent = String(state.currentList.length);
-        itemListEl.textContent = '';
-
-        if (!state.currentList.length) {
-          itemListEl.innerHTML = '<div class="empty-msg">Nenhum canal encontrado.</div>';
-          return;
+      function renderChannels(focusFirst) {
+        state.filtered = [];
+        for (var i = 0; i < allChannels.length; i++) {
+          if (state.activeCat === 'all' || allChannels[i].catId === state.activeCat) {
+            state.filtered.push(allChannels[i]);
+          }
         }
 
+        chHeadingEl.textContent = getCategoryLabel(state.activeCat);
+        chCountEl.textContent = String(state.filtered.length);
+        chListEl.textContent = '';
+
         var frag = document.createDocumentFragment();
-        for (var i = 0; i < state.currentList.length; i++) {
+        for (var j = 0; j < state.filtered.length; j++) {
           (function (ch, idx) {
-            var isAct = state.activeChannel && state.activeChannel.id === ch.id;
-            var row = document.createElement('button');
-            row.type = 'button';
-            row.className = 'media-row' + (isAct ? ' active' : '');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ch-btn' + (state.activeUid === ch.uid ? ' active' : '');
 
-            var thumb = document.createElement('div');
-            thumb.className = 'row-thumb';
-
-            function setInitials() {
-              thumb.textContent = '';
-              var sp = document.createElement('span');
-              sp.className = 'row-initials';
-              sp.textContent = getInitials(ch.name);
-              thumb.appendChild(sp);
-            }
-
-            if (ch.logo) {
-              var img = document.createElement('img');
-              img.src = ch.logo;
-              img.alt = '';
-              img.onerror = setInitials;
-              thumb.appendChild(img);
-            } else {
-              setInitials();
-            }
-            row.appendChild(thumb);
+            var th = document.createElement('div');
+            th.className = 'ch-thumb';
+            th.textContent = getInitials(ch.nome);
+            b.appendChild(th);
 
             var info = document.createElement('div');
-            info.className = 'row-info';
+            info.className = 'ch-info';
 
-            var tLine = document.createElement('div');
-            tLine.className = 'row-title-line';
-
-            var tEl = document.createElement('span');
-            tEl.className = 'row-title';
-            tEl.textContent = ch.name;
-            tLine.appendChild(tEl);
-
-            if (ch.sources.length > 1) {
-              var mTag = document.createElement('span');
-              mTag.className = 'mini-tag';
-              mTag.textContent = ch.sources.length + ' fontes';
-              tLine.appendChild(mTag);
-            }
-            info.appendChild(tLine);
+            var nm = document.createElement('div');
+            nm.className = 'ch-name';
+            nm.textContent = ch.nome;
+            info.appendChild(nm);
 
             var sub = document.createElement('div');
-            sub.className = 'row-sub';
-            sub.textContent = ch.category;
+            sub.className = 'ch-sub';
+            sub.textContent = ch.categoria;
             info.appendChild(sub);
 
-            row.appendChild(info);
+            b.appendChild(info);
 
-            row.onclick = function () {
-              if (state.activeChannel && state.activeChannel.id === ch.id) {
-                enterFullscreenMode(row);
+            b.onclick = function () {
+              if (state.activeUid === ch.uid) {
+                enterFullscreen(b);
               } else {
                 selectChannel(idx);
               }
             };
-
-            frag.appendChild(row);
-          })(state.currentList[i], i);
+            frag.appendChild(b);
+          })(state.filtered[j], j);
         }
 
-        itemListEl.appendChild(frag);
+        chListEl.appendChild(frag);
+
         if (focusFirst) {
-          var first = itemListEl.querySelector('.media-row');
+          var first = chListEl.querySelector('.ch-btn');
           if (first) first.focus();
         }
       }
 
-      function mountPlayerIframe(url) {
-        iframeHost.innerHTML = '';
-        playerPlaceholder.className = 'player-placeholder hidden';
-        playerSubEl.textContent = url;
-
-        var iframe = document.createElement('iframe');
-        iframe.id = 'player-frame';
-        iframe.frameBorder = '0';
-        iframe.allowFullscreen = true;
-        iframe.setAttribute('allowfullscreen', '');
-        iframe.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
-
-        iframe.onload = function () {
-          scheduleAutoTap();
-        };
-        iframe.src = url;
-        iframeHost.appendChild(iframe);
-      }
-
-      function renderSources() {
-        var srcs = state.activeChannel ? state.activeChannel.sources : [];
-        sourcesTitleEl.textContent = 'Fontes (' + srcs.length + ')';
-        sourcesGridEl.textContent = '';
-
-        for (var i = 0; i < srcs.length; i++) {
-          (function (s, idx) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'src-btn' + (idx === state.activeSourceIndex ? ' active' : '');
-            b.textContent = (idx + 1) + '. ' + s.label;
-            b.onclick = function () {
-              state.activeSourceIndex = idx;
-              mountPlayerIframe(s.url);
-              renderSources();
-            };
-            sourcesGridEl.appendChild(b);
-          })(srcs[i], i);
-        }
-      }
-
       function selectChannel(idx) {
-        if (idx < 0 || idx >= state.currentList.length) return;
-        var ch = state.currentList[idx];
-        state.activeChannel = ch;
-        state.activeChannelIndex = idx;
-        state.activeSourceIndex = 0;
+        if (idx < 0 || idx >= state.filtered.length) return;
+        var ch = state.filtered[idx];
+        state.activeUid = ch.uid;
+        state.activeIndex = idx;
 
-        btnTapPlay.disabled = false;
-        btnFullscreen.disabled = false;
-        playerNameEl.textContent = ch.name;
+        clearTimeout(autoTapTimer);
+        playerTitleEl.textContent = ch.nome;
+        playerSubEl.textContent = ch.categoria + ' • Voltar sai da tela cheia • OK dá Play';
+        placeholderEl.className = 'placeholder hidden';
+        btnPlay.disabled = false;
+        btnFs.disabled = false;
 
-        var rows = itemListEl.querySelectorAll('.media-row');
+        var rows = chListEl.querySelectorAll('.ch-btn');
         for (var i = 0; i < rows.length; i++) {
-          rows[i].className = 'media-row' + (i === idx ? ' active' : '');
+          rows[i].className = 'ch-btn' + (i === idx ? ' active' : '');
         }
 
-        renderSources();
-        mountPlayerIframe(ch.sources[0].url);
+        playerFrame.src = ch.url;
       }
 
-      function triggerPlayerTap(isAuto) {
-        var frame = document.getElementById('player-frame');
-        if (!frame || !state.activeChannel) return;
+      function triggerPlay(isAuto) {
+        if (!state.activeUid || playerFrame.src === 'about:blank') return;
 
-        var rect = frame.getBoundingClientRect();
+        var rect = playerFrame.getBoundingClientRect();
         var vw = window.innerWidth || document.documentElement.clientWidth || 1;
         var vh = window.innerHeight || document.documentElement.clientHeight || 1;
         var xRatio = state.isFullscreen ? 0.5 : ((rect.left + rect.width / 2) / vw);
@@ -1064,92 +905,91 @@
         if (window.AndroidTV && typeof window.AndroidTV.tap === 'function') {
           try {
             window.AndroidTV.tap(xRatio, yRatio);
-            if (!isAuto) showToast('Play enviado ao player');
+            if (!isAuto) showToast('Play enviado');
             return;
           } catch (e) {}
         }
 
         try {
-          frame.focus();
-          if (frame.contentWindow) frame.contentWindow.postMessage('play', '*');
+          playerFrame.focus();
+          if (playerFrame.contentWindow) playerFrame.contentWindow.postMessage('play', '*');
         } catch (e) {}
-        if (!isAuto) showToast('Clique no centro do vídeo para dar play');
+        if (!isAuto) showToast('Clique no centro do vídeo para iniciar');
       }
 
-      function scheduleAutoTap() {
-        clearTimeout(autoTapTimer);
-        if (!window.AndroidTV || typeof window.AndroidTV.tap !== 'function') return;
-        autoTapTimer = setTimeout(function () {
-          triggerPlayerTap(true);
-        }, 1800);
-      }
-
-      function enterFullscreenMode(returnFocusEl) {
-        if (!state.activeChannel) return;
-        state.preFullscreenFocus = returnFocusEl || document.activeElement;
+      function enterFullscreen(el) {
+        if (!state.activeUid) return;
+        state.prevFocus = el || document.activeElement;
         state.isFullscreen = true;
         playerOverlay.className = 'col-player open hud-hidden';
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
         showToast('Tela cheia • Aperte Voltar para sair');
       }
 
-      function exitFullscreenMode() {
+      function exitFullscreen() {
         if (!state.isFullscreen) return;
         state.isFullscreen = false;
         playerOverlay.className = 'col-player';
-        if (state.preFullscreenFocus && document.contains(state.preFullscreenFocus)) {
-          state.preFullscreenFocus.focus();
+        if (state.prevFocus && document.contains(state.prevFocus)) {
+          state.prevFocus.focus();
         } else {
-          btnFullscreen.focus();
+          btnFs.focus();
         }
       }
 
       function zapChannel(delta) {
-        if (state.currentList.length <= 1 || state.activeChannelIndex < 0) return;
-        var next = (state.activeChannelIndex + delta + state.currentList.length) % state.currentList.length;
+        if (state.filtered.length <= 1 || state.activeIndex < 0) return;
+        var next = (state.activeIndex + delta + state.filtered.length) % state.filtered.length;
         selectChannel(next);
-        showToast(state.currentList[next].name);
+        showToast(state.filtered[next].nome);
       }
 
-      function loadChannels() {
-        apiStatusEl.className = 'api-status';
-        apiStatusText.textContent = 'Conectando...';
-        itemListEl.innerHTML = '<div class="empty-msg">Carregando list-channels-ids.json...</div>';
-
-        fetchJsonWithFallback(CHANNELS_JSON_URL, function (err, data, via) {
-          if (err || !data) {
-            apiStatusEl.className = 'api-status offline';
-            apiStatusText.textContent = 'Offline';
-            itemListEl.innerHTML = '<div class="empty-msg">Não foi possível carregar os canais no momento.</div>';
-            return;
-          }
-
-          state.channels = normalizeChannelsJson(data);
-          if (!state.channels.length) {
-            apiStatusEl.className = 'api-status offline';
-            apiStatusText.textContent = 'Sem canais';
-            itemListEl.innerHTML = '<div class="empty-msg">Nenhum canal disponível na lista.</div>';
-            return;
-          }
-
-          apiStatusEl.className = 'api-status online';
-          apiStatusText.textContent = state.channels.length + ' canais (' + via + ')';
-          buildCategories();
-          renderCategories();
-          renderItems(true);
-        });
-      }
+      playerFrame.onload = function () {
+        if (playerFrame.src && playerFrame.src !== 'about:blank' && window.AndroidTV && typeof window.AndroidTV.tap === 'function') {
+          clearTimeout(autoTapTimer);
+          autoTapTimer = setTimeout(function () { triggerPlay(true); }, 1800);
+        }
+      };
 
       function moveFocus(code) {
         var dir = code === 37 ? 'L' : code === 38 ? 'U' : code === 39 ? 'R' : 'D';
+        var active = document.activeElement;
+
+        // Trava navegação vertical dentro das listas de Categorias e Canais (não pula de volta ao topo)
+        if (dir === 'D' || dir === 'U') {
+          var box = null;
+          if (isInside(active, catListEl)) box = catListEl;
+          else if (isInside(active, chListEl)) box = chListEl;
+
+          if (box) {
+            var btns = box.querySelectorAll('button');
+            var pos = -1;
+            for (var k = 0; k < btns.length; k++) {
+              if (btns[k] === active) { pos = k; break; }
+            }
+            if (dir === 'D') {
+              if (pos !== -1 && pos < btns.length - 1) {
+                btns[pos + 1].focus();
+                safeScroll(btns[pos + 1]);
+              }
+              return;
+            }
+            if (dir === 'U') {
+              if (pos > 0) {
+                btns[pos - 1].focus();
+                safeScroll(btns[pos - 1]);
+              }
+              return;
+            }
+          }
+        }
+
         var nodes = document.querySelectorAll('button');
         var list = [];
         for (var i = 0; i < nodes.length; i++) {
           if (!nodes[i].disabled && nodes[i].offsetParent !== null) list.push(nodes[i]);
         }
         if (!list.length) return;
-
-        var active = document.activeElement;
         if (list.indexOf(active) === -1) { list[0].focus(); return; }
 
         var c = active.getBoundingClientRect();
@@ -1176,33 +1016,28 @@
           if (score < bestScore) { bestScore = score; best = el; }
         }
 
-        if (best) { best.focus(); safeScroll(best); }
+        if (best) {
+          best.focus();
+          safeScroll(best);
+        }
       }
 
-      window.tvArrow = function (code) {
-        if (!state.isFullscreen) moveFocus(code);
-      };
+      window.tvArrow = function (code) { if (!state.isFullscreen) moveFocus(code); };
       window.tvEnter = function () {
-        if (state.isFullscreen) {
-          triggerPlayerTap(false);
-        } else if (document.activeElement && typeof document.activeElement.click === 'function') {
-          document.activeElement.click();
-        }
+        if (state.isFullscreen) triggerPlay(false);
+        else if (document.activeElement && typeof document.activeElement.click === 'function') document.activeElement.click();
       };
       window.tvZap = zapChannel;
-      window.triggerPlayerTap = function () { triggerPlayerTap(false); };
+      window.triggerPlayerTap = function () { triggerPlay(false); };
 
       document.onkeydown = function (e) {
         e = e || window.event;
         var code = e.keyCode || e.which;
         if (code === 27 || code === 461 || code === 10009) {
-          if (state.isFullscreen) {
-            exitFullscreenMode();
-            return;
-          }
+          if (state.isFullscreen) { exitFullscreen(); return; }
         }
         if (state.isFullscreen) {
-          if (code === 13 || code === 23) triggerPlayerTap(false);
+          if (code === 13 || code === 23) triggerPlay(false);
           else if (code === 33 || code === 427) zapChannel(1);
           else if (code === 34 || code === 428) zapChannel(-1);
           return;
@@ -1213,12 +1048,13 @@
         }
       };
 
-      btnTapPlay.onclick = function () { triggerPlayerTap(false); };
-      btnFullscreen.onclick = function () { enterFullscreenMode(btnFullscreen); };
-      btnShowHud.onclick = exitFullscreenMode;
-      btnClosePlayer.onclick = exitFullscreenMode;
+      btnPlay.onclick = function () { triggerPlay(false); };
+      btnFs.onclick = function () { enterFullscreen(btnFs); };
+      btnShowHud.onclick = exitFullscreen;
+      btnClosePlayer.onclick = exitFullscreen;
 
-      loadChannels();
+      renderCategories();
+      renderChannels(true);
     })();
   </script>
 </body>
